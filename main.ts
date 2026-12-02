@@ -5,7 +5,7 @@ import { join } from 'node:path';
 const I = process.env.MAKEFUN_INPUT_DIR ?? '/input', O = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 const E = {};
 for (const c of ['#DIV/0!', '#VALUE!', '#REF!', '#NAME?', '#N/A', '#NUM!', '#CIRC!']) E[c] = { e: c };
-const isE = (v) => !!v && typeof v === 'object';
+const isE = (v) => !!v && typeof v === 'object' && typeof v.e === 'string';
 const fl = Math.floor;
 
 // ------------------------------------------------------------ parsing
