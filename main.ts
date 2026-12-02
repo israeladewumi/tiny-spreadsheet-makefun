@@ -7,10 +7,10 @@ function pr(){const t=T[i++],y=t[0];if(y=='l')return t;
 if(y=='r'){const p=t[1].split(':'),a=co(p[0]);if(p.length<2)return['c',a[0],a[1]];const b=co(p[1]);return['g',mn(a[0],b[0]),mn(a[1],b[1]),mx(a[0],b[0]),mx(a[1],b[1])];}
 if(y=='w'){if(!op('('))return t[1]=='TRUE'?['l',!0]:t[1]=='FALSE'?['l',!1]:['?'];i++;const a=[];if(!op(')')){a.push(cm());while(op(','))i++,a.push(cm());}i++;return['f',t[1],a];}
 const e=cm();return i++,e;}
-function un(){return op('-')?(i++,['n',un()]):op('+')?(i++,un()):pr();}
+function un(){return op('-')?(i++,['n',un()]):op('+')?(i++,['p',un()]):pr();}
 function pc(){let a=un();while(op('%'))a=['%',a],i++;return a;}
 const cm=bin(bin(bin(bin(bin(pc,'^'),'*/'),'+-'),'&'),'= <> <= >=');return cm();};
-const nm=(n,s,r)=>{const k=n[0];if(k=='c')s.push(n);else if(k=='g')r.push(n);else for(const a of k=='b'?[n[2],n[3]]:k=='f'?n[2]:'n%'.includes(k)?[n[1]]:[])nm(a,s,r);};
+const nm=(n,s,r)=>{const k=n[0];if(k=='c')s.push(n);else if(k=='g')r.push(n);else for(const a of k=='b'?[n[2],n[3]]:k=='f'?n[2]:'np%'.includes(k)?[n[1]]:[])nm(a,s,r);};
 const wb=text=>{const C=new Map(),FS=[];
 for(const L of text.split('\n'))if(L){const t=L.indexOf('\t'),rf=L.slice(0,t),s=L.slice(t+1),c=rf.charCodeAt(0)-64,r=+rf.slice(1),x={c,r,ref:rf,f:s[0]=='='};if(x.f)x.a=parse(s.slice(1)),FS.push(x);else x.v=s[0]=="'"?s.slice(1):s=='TRUE'||s=='FALSE'?s=='TRUE':/^-?\d+(\.\d+)?$/.test(s)?+s:s;C.set(r*32+c,x);}
 for(const f of FS){const s=[],r=[],o=new Set();nm(f.a,s,r);s.forEach(q=>{const g=C.get(q[2]*32+q[1]);g&&g.f&&o.add(g);});r.forEach(q=>FS.forEach(g=>g.c>=q[1]&&g.c<=q[3]&&g.r>=q[2]&&g.r<=q[4]&&o.add(g)));f.d=o;}
@@ -36,7 +36,7 @@ LEFT:a=>side(a,!0),RIGHT:a=>side(a,!1),
 LEN:a=>a.length!=1?V:(t=>Q(t)?t:t.length)(tS(ev(a[0]))),
 DATE:a=>{if(a.length!=3)return V;const p=a.map(wi),e=p.find(Q);if(e)return e;const[y,m,d]=p;if(y<1900||y>9999)return NU;const s=Date.UTC(y,m-1,d)/864e5+25569;return s<61||s>2958465||s!==s&&isFinite(m)&&isFinite(d)?NU:s;},
 YEAR:a=>part(a,0),MONTH:a=>part(a,1),DAY:a=>part(a,2)},AR={'+':(x,y)=>fin(x+y),'-':(x,y)=>fin(x-y),'*':(x,y)=>fin(x*y),'/':(x,y)=>y===0?DV:fin(x/y),'^':(x,y)=>x===0&&y===0?NU:x===0&&y<0?DV:fin(Math.pow(x,y))};
-const ev=n=>{const k=n[0];if(k=='l')return n[1];if(k=='c')return cv(n[1],n[2]);if(k=='g')return V;if(k=='?')return NM;if('n%'.includes(k))return(x=>Q(x)?x:k=='n'?-x:x/100)(tN(ev(n[1])));if(k=='f')return n[1]in FN?FN[n[1]](n[2]):NM;
+const ev=n=>{const k=n[0];if(k=='l')return n[1];if(k=='c')return cv(n[1],n[2]);if(k=='g')return V;if(k=='?')return NM;if('np%'.includes(k))return k=='p'?ev(n[1]):(x=>Q(x)?x:k=='n'?-x:x/100)(tN(ev(n[1])));if(k=='f')return n[1]in FN?FN[n[1]](n[2]):NM;
 const op=n[1],a=ev(n[2]),b=ev(n[3]);
 if(op=='&'){const s=tS(a),t=tS(b);return Q(s)?s:Q(t)?t:s+t;}
 if('=<>'.includes(op[0])){if(Q(a)||Q(b))return Q(a)?a:b;const o=ord(a,b);return op=='='?o==0:op=='<>'?o!=0:op=='<'?o<0:op=='>'?o>0:op=='<='?o<=0:o>=0;}
